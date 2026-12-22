@@ -1,0 +1,4 @@
+Screenshots are real headless-Chromium renders of game/index.html served
+locally, window 1280x550 (480px viewport), cropped to 1280x480 JPEG:
+?shot=1&seed=42 arena, ?shot=2 replay, ?shot=3 leaderboard, ?shot=4 compare.
+Seed 42, Taktik vs Sprint, duel-log hash #d9196bf5 readable in shots 1-2.

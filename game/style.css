@@ -1,0 +1,199 @@
+/* BotArena — dark arena UI, per-screen accent themes. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #070b18; --panel: #101830; --panel2: #16204a; --line: #2a3a7a;
+  --text: #eef2ff; --muted: #9db0e8; --gold: #facc15;
+  --accent: #22d3ee; --accent2: #f472b6;
+}
+body[data-screen="replay"] { --accent: #f59e0b; --accent2: #facc15; }
+body[data-screen="league"] { --accent: #34d399; --accent2: #facc15; }
+body[data-screen="compare"] { --accent: #a78bfa; --accent2: #22d3ee; }
+body[data-screen="dev"] { --accent: #38bdf8; --accent2: #34d399; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(900px 420px at 15% -10%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 60%),
+    radial-gradient(900px 420px at 90% -10%, color-mix(in srgb, var(--accent2) 22%, transparent), transparent 60%),
+    linear-gradient(180deg, #0a1026, var(--bg));
+  color: var(--text); min-height: 100vh; font-size: 15px;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 10px 16px 8px; }
+#topbar { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+#brand { display: flex; align-items: center; gap: 12px; }
+#logo { font-size: 40px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); }
+#brand h1 { font-size: 34px; letter-spacing: 2px; line-height: 1;
+  text-shadow: 0 2px 0 #000, 0 0 24px color-mix(in srgb, var(--accent) 55%, transparent); }
+#brand h1 span { color: var(--accent); }
+#brand p { color: var(--muted); font-size: 13px; letter-spacing: .4px; }
+#seedchip { margin-left: auto; background: #0b1230cc; border: 1px solid var(--line);
+  border-radius: 999px; padding: 7px 16px; font-size: 14px; color: var(--muted); }
+#seedchip b { color: var(--gold); font-family: ui-monospace, Consolas, monospace; font-size: 15px; }
+#tabs { display: flex; gap: 8px; width: 100%; margin-top: 8px; }
+#tabs button { flex: 1; padding: 9px 4px; font-size: 15px; font-weight: 700;
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  color: var(--muted); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+#tabs button.active { color: #06101f; background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #000));
+  border-color: var(--accent); box-shadow: 0 4px 18px color-mix(in srgb, var(--accent) 45%, transparent); }
+#screen { margin-top: 10px; }
+#statusbar { margin-top: 8px; color: var(--muted); font-size: 13.5px; text-align: center; }
+.card { background: linear-gradient(165deg, #182354f2, #0d1538f2);
+  border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 #ffffff22; }
+button.ctl, select, input[type="number"] {
+  background: #0b1230; color: var(--text); border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 12px; font-size: 14.5px; font-weight: 600; }
+button.ctl { cursor: pointer; }
+button.ctl:hover { border-color: var(--accent); }
+button.ctl.primary { background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #000));
+  color: #06101f; border-color: var(--accent); }
+label { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+
+/* ---- Arena ---- */
+.arena-grid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 14px; }
+.botcard { text-align: center; position: relative; overflow: hidden; }
+.botcard::before { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(320px 180px at 50% 0%, color-mix(in srgb, var(--bot) 34%, transparent), transparent 70%); }
+.botcard > * { position: relative; }
+.botface { width: 92px; height: 92px; margin: 2px auto 6px; border-radius: 26px;
+  display: grid; place-items: center; font-size: 52px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--bot) 55%, #0b1230), #0b1230);
+  border: 2px solid var(--bot); box-shadow: 0 8px 26px color-mix(in srgb, var(--bot) 45%, transparent); }
+.botname { font-size: 27px; font-weight: 900; letter-spacing: .5px; }
+.bottag { color: var(--muted); font-size: 13px; min-height: 32px; }
+.bigscore { font-size: 46px; font-weight: 900; color: var(--bot); line-height: 1.05;
+  text-shadow: 0 3px 0 #00000088; }
+.scorelabel { color: var(--muted); font-size: 12.5px; letter-spacing: 1.4px; text-transform: uppercase; }
+.capbar { height: 16px; background: #0a0f28; border: 1px solid var(--line);
+  border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
+.capfill { height: 100%; background: linear-gradient(90deg, var(--bot), color-mix(in srgb, var(--bot) 55%, #fff));
+  border-radius: 999px; transition: width .35s; }
+.captext { font-size: 13.5px; color: var(--muted); }
+.captext b { color: var(--text); }
+.bidbubble { margin-top: 10px; font-size: 19px; font-weight: 800; padding: 9px;
+  border-radius: 12px; background: #0a0f28; border: 1.5px dashed var(--line); }
+.bidbubble.won { border: 1.5px solid var(--gold); color: var(--gold);
+  box-shadow: 0 0 18px #facc1544; }
+.bidbubble.pass { color: var(--muted); font-weight: 600; }
+.vs-col { display: flex; flex-direction: column; gap: 10px; }
+.ordercard { text-align: center; }
+.ordertitle { font-size: 15px; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; }
+.orderbig { font-size: 34px; font-weight: 900; margin: 2px 0; }
+.orderbig .ceil { color: var(--gold); }
+.ordermeta { color: var(--muted); font-size: 14px; }
+.boxes { font-size: 26px; letter-spacing: 3px; }
+.whyline { margin-top: 8px; font-size: 15.5px; font-weight: 700; color: #fff;
+  background: #0a0f28; border-radius: 10px; padding: 8px 10px; }
+.controls { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+.controls .field { display: flex; flex-direction: column; gap: 4px; }
+.pips { display: flex; gap: 3px; margin-top: 10px; }
+.pip { flex: 1; height: 14px; border-radius: 4px; background: #1b2760; border: 1px solid #2a3a7a; }
+.pip.a { background: var(--accent); } .pip.b { background: var(--accent2); }
+.pip.none { background: #33406e; } .pip.now { outline: 2px solid #fff; }
+.legend { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+/* ---- Replay / League / Compare / Dev ---- */
+.split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; }
+.timeline { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+.tcell { padding: 7px 2px; text-align: center; border-radius: 9px; cursor: pointer;
+  background: #131e4d; border: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+.tcell small { display: block; color: var(--muted); font-weight: 600; font-size: 11.5px; }
+.tcell.a { border-color: var(--accent); color: var(--accent); }
+.tcell.b { border-color: var(--accent2); color: var(--accent2); }
+.tcell.sel { background: #fff; color: #0a1026; }
+.tcell.sel small { color: #445; }
+table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+th { color: var(--muted); text-align: right; padding: 7px 9px; font-size: 13px;
+  letter-spacing: .8px; text-transform: uppercase; border-bottom: 2px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+td { padding: 8px 9px; text-align: right; border-bottom: 1px solid #22306e;
+  font-variant-numeric: tabular-nums; }
+tr.champ td { background: #facc1518; font-weight: 800; }
+.rankmedal { font-size: 19px; }
+.ptsbar { height: 10px; border-radius: 999px; background: #0a0f28; overflow: hidden; min-width: 110px; }
+.ptsfill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); }
+.podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 12px; align-items: end; margin-bottom: 12px; }
+.pod { text-align: center; border-radius: 16px 16px 6px 6px; padding: 12px 8px 10px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bot) 32%, #101830), #0d1538);
+  border: 1.5px solid var(--bot); }
+.pod .face { font-size: 42px; } .pod .nm { font-size: 21px; font-weight: 900; }
+.pod .pt { font-size: 30px; font-weight: 900; color: var(--gold); }
+.pod.first { padding-top: 22px; box-shadow: 0 0 30px #facc1533; }
+.diffpos { color: #34d399; font-weight: 900; } .diffneg { color: #f87171; font-weight: 900; }
+.changed { max-height: 196px; overflow: hidden; }
+.changed div { padding: 5.5px 8px; border-bottom: 1px solid #22306e; font-size: 14px; }
+pre.code { background: #060a1e; border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; font-size: 14px; line-height: 1.5; overflow: hidden;
+  font-family: ui-monospace, Consolas, monospace; color: #c7f9e5; }
+textarea { width: 100%; height: 118px; background: #060a1e; color: #c7f9e5;
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+  font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+h2.screen-title { font-size: 24px; margin-bottom: 4px; }
+p.screen-sub { color: var(--muted); margin-bottom: 12px; font-size: 14.5px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+.kpi { text-align: center; } .kpi .v { font-size: 32px; font-weight: 900; color: var(--accent); }
+.kpi .k { color: var(--muted); font-size: 12.5px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* Compact mode for 1280x480 screenshot frames: everything fits, nothing crops. */
+@media (max-height: 560px) {
+  #app { padding: 6px 14px 4px; }
+  #logo { font-size: 30px; } #brand h1 { font-size: 26px; }
+  #brand p { font-size: 12px; }
+  #tabs { margin-top: 5px; } #tabs button { padding: 6px 4px; font-size: 14px; }
+  #screen { margin-top: 7px; } #statusbar { margin-top: 5px; font-size: 13px; }
+  .card { padding: 10px 13px; }
+  .botface { width: 62px; height: 62px; font-size: 36px; border-radius: 18px; margin-bottom: 3px; }
+  .botname { font-size: 22px; } .bottag { min-height: 0; font-size: 12.5px; }
+  .bigscore { font-size: 36px; } .bidbubble { margin-top: 7px; padding: 6px; font-size: 17px; }
+  .orderbig { font-size: 27px; } .boxes { font-size: 20px; }
+  .whyline { padding: 6px 9px; font-size: 14.5px; }
+  h2.screen-title { font-size: 20px; } p.screen-sub { margin-bottom: 8px; font-size: 13.5px; }
+  .podium { margin-bottom: 8px; } .pod { padding: 7px 6px 6px; }
+  .pod.first { padding-top: 12px; } .pod .face { font-size: 30px; }
+  .pod .nm { font-size: 18px; } .pod .pt { font-size: 24px; }
+  td { padding: 5px 9px; } th { padding: 5px 9px; }
+  .kpis { margin-bottom: 8px; } .kpi .v { font-size: 26px; }
+  .tcell { padding: 4.5px 2px; font-size: 12.5px; }
+  pre.code { font-size: 12.5px; line-height: 1.42; padding: 11px 13px; }
+  textarea { height: 86px; }
+}
+
+html { background: #070b18; }
+@media (max-height: 560px) {
+  .botface { width: 50px; height: 50px; font-size: 30px; }
+  .bigscore { font-size: 30px; }
+  .capbar { height: 12px; margin: 5px 0 2px; }
+  .controls { flex-wrap: nowrap; gap: 6px; }
+  .controls select { width: 122px; padding: 6px 7px; font-size: 13.5px; }
+  .controls input[type="number"] { width: 60px !important; padding: 6px 7px; }
+  button.ctl { padding: 6px 9px; font-size: 13.5px; white-space: nowrap; }
+  .ordermeta { font-size: 13px; }
+  .pips { margin-top: 7px; } .pip { height: 10px; }
+  .arena-grid, .split { gap: 10px; }
+  .vs-col { gap: 8px; }
+  .timeline { gap: 4px; }
+  .changed div { padding: 4px 8px; font-size: 13.5px; }
+}
+
+@media (max-height: 560px) {
+  .pod { padding: 5px 6px; } .pod.first { padding-top: 8px; }
+  .pod .face { font-size: 24px; } .pod .nm { font-size: 17px; } .pod .pt { font-size: 21px; }
+  td { padding: 3.5px 9px; font-size: 14.5px; }
+  .kpi { padding: 8px 10px; }
+}
+
+@media (max-height: 560px) {
+  body[data-screen="league"] h2.screen-title { font-size: 19px; margin-bottom: 1px; }
+  body[data-screen="league"] p.screen-sub { margin-bottom: 6px; }
+  body[data-screen="league"] .podium { margin-bottom: 7px; gap: 9px; }
+  body[data-screen="league"] .pod .face { font-size: 20px; display: inline; }
+  body[data-screen="league"] .pod .nm { display: inline; font-size: 17px; }
+  body[data-screen="league"] td { padding: 2.6px 9px; }
+  body[data-screen="league"] th { padding: 3.5px 9px; }
+}
+
+@media (max-height: 560px) {
+  body[data-screen="league"] .pod { padding: 4px 6px; }
+  body[data-screen="league"] .pod .pt { font-size: 19px; }
+  body[data-screen="league"] td { padding: 1.8px 9px; }
+  body[data-screen="league"] #tabs button { padding: 5px 4px; }
+}

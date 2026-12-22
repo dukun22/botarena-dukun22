@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — Replayable Sealed-Bid Bot Duels</title>
+<meta name="description" content="Autonomous bots duel over 30 sealed-bid delivery orders. Same seed, same duel — replay every bid.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="arena">
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo">🤖</div>
+      <div>
+        <h1>BOT<span>ARENA</span></h1>
+        <p>sealed-bid delivery duels · deterministic · replayable</p>
+      </div>
+    </div>
+    <div id="seedchip">seed <b id="chip-seed">42</b> · log hash <b id="chip-hash">········</b></div>
+    <nav id="tabs">
+      <button data-tab="arena" class="active">⚔ Arena</button>
+      <button data-tab="replay">⏪ Replay</button>
+      <button data-tab="league">🏆 Leaderboard</button>
+      <button data-tab="compare">⚖ Compare</button>
+      <button data-tab="dev">&lt;/&gt; Developer</button>
+    </nav>
+  </header>
+  <main id="screen"></main>
+  <footer id="statusbar"></footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
